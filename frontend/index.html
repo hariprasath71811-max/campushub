@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusHub — Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <div class="app-layout" id="appLayout">
+        <!-- Left Collapsible Sidebar -->
+        <aside class="app-sidebar" id="appSidebar" aria-label="Sidebar Navigation">
+            <div class="sidebar-top">
+                <a href="#dashboard" class="brand-logo" data-nav="dashboard" aria-label="CampusHub Home">
+                    <span class="brand-icon-wrap">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                        </svg>
+                    </span>
+                    <span class="brand-text">
+                        <span class="brand-name">CampusHub</span>
+                        <span class="brand-tag">Academic Portal</span>
+                    </span>
+                </a>
+                <button class="sidebar-close-mobile" id="sidebarCloseMobileBtn" aria-label="Close Sidebar">&times;</button>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebarNav" aria-label="Primary Navigation">
+                <div class="sidebar-group">
+                    <div class="sidebar-group-label">Overview</div>
+                    <button class="sidebar-link active" data-view="dashboard">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /></svg>
+                        <span>Dashboard</span>
+                    </button>
+                </div>
+
+                <div class="sidebar-group">
+                    <div class="sidebar-group-label">Academics</div>
+                    <button class="sidebar-link" data-view="students">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                        <span>Students</span>
+                    </button>
+                    <button class="sidebar-link" data-view="departments">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /><path d="M9 9h1" /><path d="M9 13h1" /><path d="M14 9h1" /><path d="M14 13h1" /><path d="M10 21v-4h4v4" /></svg>
+                        <span>Departments</span>
+                    </button>
+                    <button class="sidebar-link" data-view="subjects">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg>
+                        <span>Subjects</span>
+                    </button>
+                    <button class="sidebar-link" data-view="marks">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>
+                        <span>Marks</span>
+                    </button>
+                    <button class="sidebar-link" data-view="attendance">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="m9 16 2 2 4-4" /></svg>
+                        <span>Attendance</span>
+                    </button>
+                </div>
+
+                <div class="sidebar-group">
+                    <div class="sidebar-group-label">System</div>
+                    <button class="sidebar-link" data-view="settings">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+                        <span>Settings</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-status-card">
+                    <span class="pulse-dot"></span>
+                    <div class="sidebar-status-text">
+                        <strong>Campus Live</strong>
+                        <span id="sidebarTermLabel">Odd Sem 2026-27</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Column -->
+        <div class="app-workspace">
+            <!-- Sleek Minimal Top Header -->
+            <header class="top-header">
+                <div class="header-inner">
+                    <div class="header-left">
+                        <button class="icon-circle-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="18" y2="18" /></svg>
+                        </button>
+                        <button class="icon-circle-btn sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Collapse Sidebar" title="Toggle Sidebar">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg>
+                        </button>
+                        <button class="global-search-pill" id="globalSearchTrigger" type="button" aria-label="Global Search (Ctrl + K)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            <span class="search-pill-text">Search students, subjects, or jump...</span>
+                            <kbd class="kbd-shortcut">Ctrl K</kbd>
+                        </button>
+                    </div>
+
+                    <div class="header-actions">
+                        <div class="page-context-pill" id="academicContextPill">
+                            <span class="pulse-dot"></span>
+                            <span id="contextSemLabel">Odd Semester 2026-27</span>
+                        </div>
+
+                        <!-- Notification Bell -->
+                        <div class="dropdown-wrap">
+                            <button class="icon-circle-btn" id="notifBellBtn" aria-label="Notifications" aria-expanded="false">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
+                                <span class="notif-dot" id="notifBadge"></span>
+                            </button>
+                            <div class="popover-menu notif-popover" id="notifMenu" hidden>
+                                <div class="popover-header">
+                                    <span>Notifications</span>
+                                    <button class="text-link-btn" id="markAllReadBtn">Mark all read</button>
+                                </div>
+                                <div class="notif-list" id="notifList"></div>
+                            </div>
+                        </div>
+
+                        <!-- Admin Avatar Dropdown -->
+                        <div class="dropdown-wrap">
+                            <button class="admin-chip" id="adminDropdownBtn" aria-expanded="false">
+                                <span class="avatar-circle" id="headerAdminInitials">AK</span>
+                                <span class="admin-meta">
+                                    <span class="admin-name" id="headerAdminName">Dr. Arvind Kulkarni</span>
+                                    <span class="admin-role" id="headerAdminRole">Academic Dean</span>
+                                </span>
+                                <svg class="chevron-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                            </button>
+                            <div class="popover-menu admin-popover" id="adminMenu" hidden>
+                                <div class="admin-menu-head">
+                                    <strong id="menuAdminName">Dr. Arvind Kulkarni</strong>
+                                    <span id="menuAdminEmail">arvind.kulkarni@campushub.edu.in</span>
+                                </div>
+                                <button class="popover-item" data-jump-view="settings">Profile &amp; Settings</button>
+                                <button class="popover-item" data-jump-view="students">Manage Student Roster</button>
+                                <hr class="popover-divider" />
+                                <button class="popover-item danger" id="demoResetBtn">Reset Demo Data</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Container -->
+            <main class="app-shell" id="appMain">
+                <!-- View Header Bar -->
+                <div class="page-intro">
+                    <div>
+                        <h1 class="page-title" id="pageTitle">Academic Dashboard</h1>
+                        <p class="page-subtitle" id="pageSubtitle">Real-time campus insights across departments, attendance &amp; performance</p>
+                    </div>
+                </div>
+
+                <!-- ================= VIEW 1: DASHBOARD ================= -->
+                <section class="view-section active" id="view-dashboard" aria-label="Dashboard">
+                    <!-- Top Row: 4-Column Horizontal KPI Cards -->
+                    <div class="dashboard-kpi-row" id="dashboardKpiStack">
+                        <!-- Rendered dynamically via renderDashboard() -->
+                    </div>
+
+                    <!-- Below: 2-Column Bento Grid -->
+                    <div class="dashboard-bento-2col">
+                        <!-- Left Column: Chart + Department Distribution -->
+                        <div class="dashboard-col-main">
+                            <article class="bento-card chart-card stagger-item">
+                                <div class="card-header-row compact">
+                                    <div>
+                                        <h2 class="card-title">Enrollment &amp; Performance Overview</h2>
+                                        <p class="card-subtitle">6-month intake index vs. scores &amp; attendance</p>
+                                    </div>
+                                    <div class="legend-pills" id="chartLegend">
+                                        <button class="legend-pill active" data-series="enrollment">
+                                            <span class="dot indigo"></span> Enrollment
+                                        </button>
+                                        <button class="legend-pill active" data-series="performance">
+                                            <span class="dot emerald"></span> Avg Marks
+                                        </button>
+                                        <button class="legend-pill active" data-series="attendance">
+                                            <span class="dot amber"></span> Attendance
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="svg-chart-wrap" id="overviewChartContainer"></div>
+                            </article>
+
+                            <article class="bento-card stagger-item">
+                                <div class="card-header-row compact">
+                                    <div>
+                                        <h2 class="card-title">Department Distribution</h2>
+                                        <p class="card-subtitle">Enrolled student strength by engineering stream</p>
+                                    </div>
+                                    <button class="text-link-btn" data-jump-view="departments">View all</button>
+                                </div>
+                                <div class="dept-dist-list" id="dashboardDeptDist"></div>
+                            </article>
+                        </div>
+
+                        <!-- Right Column: Recent Registrations + Quick Actions + Compact Activity/Calendar -->
+                        <div class="dashboard-col-side">
+                            <article class="bento-card stagger-item">
+                                <div class="card-header-row compact">
+                                    <div>
+                                        <h2 class="card-title">Recent Registrations</h2>
+                                        <p class="card-subtitle">Click a student to inspect profile</p>
+                                    </div>
+                                    <button class="text-link-btn" data-jump-view="students">Directory</button>
+                                </div>
+                                <div class="recent-reg-list" id="dashboardRecentRegs"></div>
+                            </article>
+
+                            <article class="bento-card quick-actions-card stagger-item">
+                                <div class="quick-actions-head">
+                                    <div>
+                                        <h2 class="card-title light">Quick Actions</h2>
+                                        <p class="card-subtitle light">Jump straight into daily tasks</p>
+                                    </div>
+                                </div>
+                                <div class="quick-actions-grid">
+                                    <button class="quick-action-btn primary" id="qaAddStudent">
+                                        <span>+ Add Student</span>
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                                    </button>
+                                    <button class="quick-action-btn" id="qaMarkAttendance">
+                                        <span>+ Mark Attendance</span>
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                                    </button>
+                                    <button class="quick-action-btn" id="qaEnterMarks">
+                                        <span>+ Enter Marks</span>
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                                    </button>
+                                </div>
+                            </article>
+
+                            <article class="bento-card compact-pulse-card stagger-item">
+                                <div class="card-header-row compact">
+                                    <h2 class="card-title">Campus Pulse</h2>
+                                    <div class="mini-seg-tabs" role="tablist">
+                                        <button class="mini-seg-tab active" data-pulse-tab="activity" type="button">Activity</button>
+                                        <button class="mini-seg-tab" data-pulse-tab="calendar" type="button">Calendar</button>
+                                    </div>
+                                </div>
+                                <div id="pulseActivityPane">
+                                    <div class="activity-feed" id="dashboardActivityFeed"></div>
+                                </div>
+                                <div id="pulseCalendarPane" hidden>
+                                    <div class="calendar-header compact">
+                                        <span class="card-subtitle" id="calendarMonthLabel">December 2026</span>
+                                        <div class="calendar-nav-btns">
+                                            <button class="mini-icon-btn" id="calPrevBtn" aria-label="Previous Month">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6" /></svg>
+                                            </button>
+                                            <button class="mini-icon-btn" id="calNextBtn" aria-label="Next Month">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6" /></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="calendar-weekdays">
+                                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                                    </div>
+                                    <div class="calendar-days" id="calendarDaysGrid"></div>
+                                    <div class="calendar-event-note" id="calendarEventNote"></div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+        <!-- ================= VIEW 2: STUDENTS MANAGEMENT ================= -->
+        <section class="view-section" id="view-students" aria-label="Students Management" hidden>
+            <div class="bento-card">
+                <div class="toolbar-row">
+                    <div class="toolbar-filters">
+                        <div class="search-input-wrap">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            <input type="search" id="studentSearchInput" placeholder="Search by student name or roll ID..." />
+                        </div>
+                        <select id="studentDeptFilter" aria-label="Filter by Department"></select>
+                        <select id="studentYearFilter" aria-label="Filter by Academic Year">
+                            <option value="ALL">All Years</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="addStudentBtn">+ Add Student</button>
+                </div>
+
+                <div class="table-meta-bar">
+                    <span id="studentsCountLabel">Showing 18 students</span>
+                </div>
+
+                <div class="table-responsive" id="studentsTableWrap">
+                    <!-- Rendered dynamically -->
+                </div>
+                <div class="table-pagination" id="studentsPagination"></div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 3: DEPARTMENTS ================= -->
+        <section class="view-section" id="view-departments" aria-label="Departments" hidden>
+            <div class="section-action-header">
+                <div class="section-summary-pills" id="deptSummaryPills"></div>
+                <button class="btn btn-primary" id="addDepartmentBtn">+ Add Department</button>
+            </div>
+            <div class="departments-bento-grid" id="departmentsGrid">
+                <!-- Rendered dynamically -->
+            </div>
+        </section>
+
+        <!-- ================= VIEW 4: SUBJECTS ================= -->
+        <section class="view-section" id="view-subjects" aria-label="Subjects" hidden>
+            <div class="bento-card">
+                <div class="toolbar-row">
+                    <div class="toolbar-filters">
+                        <div class="search-input-wrap">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            <input type="search" id="subjectSearchInput" placeholder="Search by subject code or name..." />
+                        </div>
+                        <select id="subjectDeptFilter" aria-label="Filter Subjects by Department"></select>
+                        <select id="subjectYearFilter" aria-label="Filter Subjects by Year">
+                            <option value="ALL">All Years</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="addSubjectBtn">+ Add Subject</button>
+                </div>
+                <div class="table-meta-bar">
+                    <span id="subjectsCountLabel">Showing 18 subjects</span>
+                </div>
+                <div class="table-responsive" id="subjectsTableWrap"></div>
+                <div class="table-pagination" id="subjectsPagination"></div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 5: MARKS & PERFORMANCE ================= -->
+        <section class="view-section" id="view-marks" aria-label="Marks and Performance" hidden>
+            <div class="bento-card">
+                <div class="toolbar-row">
+                    <div class="toolbar-filters">
+                        <div class="search-input-wrap">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                            <input type="search" id="marksSearchInput" placeholder="Filter roster by student name or roll ID..." />
+                        </div>
+                        <select id="marksDeptFilter" aria-label="Select Department"></select>
+                        <select id="marksYearFilter" aria-label="Select Academic Year">
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year" selected>3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                        <select id="marksSubjectFilter" aria-label="Select Subject"></select>
+                    </div>
+                    <button class="btn btn-primary" id="saveMarksBtn">Save Marks</button>
+                </div>
+
+                <div class="marks-summary-strip" id="marksSummaryStrip"></div>
+
+                <div class="table-responsive" id="marksTableWrap"></div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 6: ATTENDANCE TRACKER ================= -->
+        <section class="view-section" id="view-attendance" aria-label="Attendance Tracker" hidden>
+            <div class="bento-card">
+                <div class="attendance-top-bar">
+                    <div class="segmented-tabs" role="tablist">
+                        <button class="seg-tab active" data-att-tab="mark" role="tab" aria-selected="true">Mark Attendance</button>
+                        <button class="seg-tab" data-att-tab="history" role="tab" aria-selected="false">Attendance History</button>
+                    </div>
+                    <div class="live-att-stat" id="liveAttendanceStat">
+                        <!-- Live session stats -->
+                    </div>
+                </div>
+
+                <!-- Tab 1: Mark Attendance -->
+                <div id="attMarkPane">
+                    <div class="toolbar-row">
+                        <div class="toolbar-filters">
+                            <input type="date" id="attDateInput" aria-label="Attendance Date" />
+                            <select id="attDeptFilter" aria-label="Department"></select>
+                            <select id="attSubjectFilter" aria-label="Subject"></select>
+                        </div>
+                        <div class="att-bulk-actions">
+                            <button class="btn btn-ghost" id="markAllPresentBtn">All Present</button>
+                            <button class="btn btn-primary" id="submitAttendanceBtn">Submit Attendance</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive" id="attRosterWrap"></div>
+                </div>
+
+                <!-- Tab 2: Attendance History -->
+                <div id="attHistoryPane" hidden>
+                    <div class="toolbar-row">
+                        <div class="toolbar-filters">
+                            <div class="search-input-wrap">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                                <input type="search" id="attHistoryStudentSearch" placeholder="Filter by student name or ID..." />
+                            </div>
+                            <input type="date" id="attHistoryDateFilter" aria-label="Filter History by Date" />
+                            <button class="btn btn-ghost" id="clearAttHistoryFiltersBtn">Clear Filters</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive" id="attHistoryWrap"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 7: SETTINGS ================= -->
+        <section class="view-section" id="view-settings" aria-label="Settings" hidden>
+            <div class="settings-bento-grid">
+                <!-- Column 1: Admin Profile & Password -->
+                <article class="bento-card">
+                    <div class="card-header-row compact">
+                        <div>
+                            <h2 class="card-title">Admin Profile</h2>
+                            <p class="card-subtitle">Manage administrator identity and login credentials</p>
+                        </div>
+                        <span class="soft-chip indigo">Administrator</span>
+                    </div>
+                    <form id="adminProfileForm" class="settings-form" novalidate>
+                        <div class="form-group">
+                            <label for="settingAdminName">Full Name</label>
+                            <input type="text" id="settingAdminName" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="settingAdminEmail">Institutional Email</label>
+                            <input type="email" id="settingAdminEmail" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="settingAdminRole">Role / Designation</label>
+                            <input type="text" id="settingAdminRole" required />
+                        </div>
+
+                        <hr class="form-divider" />
+                        <h3 class="form-subheading">Security &amp; Password Update</h3>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="settingCurrentPassword">Current Password</label>
+                                <input type="password" id="settingCurrentPassword" placeholder="••••••••" />
+                            </div>
+                            <div class="form-group">
+                                <label for="settingNewPassword">New Password</label>
+                                <input type="password" id="settingNewPassword" placeholder="Min. 8 characters" />
+                            </div>
+                        </div>
+                        <div class="form-actions-end">
+                            <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+                        </div>
+                    </form>
+                </article>
+
+                <!-- Column 2: Academic Thresholds -->
+                <article class="bento-card">
+                    <div class="card-header-row compact">
+                        <div>
+                            <h2 class="card-title">Academic Thresholds</h2>
+                            <p class="card-subtitle">Configure campus-wide attendance warnings and grading rules</p>
+                        </div>
+                        <span class="soft-chip mint">Policy Active</span>
+                    </div>
+                    <form id="academicThresholdsForm" class="settings-form" novalidate>
+                        <div class="form-group">
+                            <label for="settingMinAttendance">Minimum Attendance Warning Limit (%)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="settingMinAttendance" min="50" max="95" required />
+                                <span class="unit-tag">%</span>
+                            </div>
+                            <small class="field-hint">Students falling below this limit are flagged with a warning badge in Attendance &amp; Profiles.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingPassingMarks">Passing Marks Threshold (out of 100)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="settingPassingMarks" min="25" max="75" required />
+                                <span class="unit-tag">/ 100</span>
+                            </div>
+                            <small class="field-hint">Determines real-time Pass/Fail status badges in Marks &amp; Performance.</small>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="settingAcademicYear">Academic Session</label>
+                                <input type="text" id="settingAcademicYear" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="settingSemester">Active Term</label>
+                                <select id="settingSemester">
+                                    <option value="Odd Semester">Odd Semester</option>
+                                    <option value="Even Semester">Even Semester</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="threshold-preview-box" id="thresholdPreviewBox"></div>
+
+                        <div class="form-actions-end">
+                            <button type="submit" class="btn btn-primary">Update Thresholds</button>
+                        </div>
+                    </form>
+                </article>
+            </div>
+        </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= MODALS & DRAWERS ================= -->
+
+    <!-- Global Search Command Modal (Ctrl + K) -->
+    <div class="modal-dialog modal-command" id="globalSearchModal" role="dialog" aria-modal="true" aria-label="Global Command Search" hidden>
+        <div class="command-input-bar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+            <input type="search" id="globalSearchInput" placeholder="Search students, roll IDs, subject codes, or navigate..." autocomplete="off" />
+            <kbd class="kbd-shortcut">ESC</kbd>
+        </div>
+        <div class="command-results" id="globalSearchResults"></div>
+    </div>
+
+    <!-- Modal Backdrop -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+    <!-- Add / Edit Student Modal -->
+    <div class="modal-dialog" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle" hidden>
+        <div class="modal-header">
+            <h2 id="studentModalTitle">Add New Student</h2>
+            <button class="icon-close-btn" data-close-modal="studentModal" aria-label="Close">&times;</button>
+        </div>
+        <form id="studentForm" novalidate>
+            <input type="hidden" id="studentEditModeId" />
+            <div class="modal-body">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="stuIdInput">Student Roll ID *</label>
+                        <input type="text" id="stuIdInput" placeholder="e.g. 26CSE315" required />
+                        <span class="field-error" id="errStuId"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="stuNameInput">Full Name *</label>
+                        <input type="text" id="stuNameInput" placeholder="e.g. Aarav Sharma" required />
+                        <span class="field-error" id="errStuName"></span>
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="stuEmailInput">Email Address *</label>
+                        <input type="email" id="stuEmailInput" placeholder="name@campushub.edu.in" required />
+                        <span class="field-error" id="errStuEmail"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="stuPhoneInput">Phone Number (10 digits) *</label>
+                        <input type="tel" id="stuPhoneInput" placeholder="9876543210" maxlength="10" required />
+                        <span class="field-error" id="errStuPhone"></span>
+                    </div>
+                </div>
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label for="stuDeptInput">Department *</label>
+                        <select id="stuDeptInput" required></select>
+                        <span class="field-error" id="errStuDept"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="stuYearInput">Academic Year *</label>
+                        <select id="stuYearInput" required>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="stuAdmissionInput">Admission Date *</label>
+                        <input type="date" id="stuAdmissionInput" required />
+                        <span class="field-error" id="errStuDate"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" data-close-modal="studentModal">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="studentSubmitBtn">Save Student</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Student Profile Drawer -->
+    <aside class="profile-drawer" id="studentProfileDrawer" role="dialog" aria-modal="true" aria-labelledby="profileDrawerName" hidden>
+        <div class="drawer-header">
+            <div class="drawer-title-group">
+                <span class="avatar-lg" id="profileDrawerAvatar">AS</span>
+                <div>
+                    <h2 id="profileDrawerName">Student Name</h2>
+                    <p id="profileDrawerMeta">24CSE101 • CSE • 3rd Year</p>
+                </div>
+            </div>
+            <button class="icon-close-btn" id="closeProfileDrawerBtn" aria-label="Close Profile">&times;</button>
+        </div>
+        <div class="drawer-body" id="studentProfileBody">
+            <!-- Dynamically populated -->
+        </div>
+    </aside>
+
+    <!-- Add / Edit Department Modal -->
+    <div class="modal-dialog modal-sm" id="departmentModal" role="dialog" aria-modal="true" aria-labelledby="departmentModalTitle" hidden>
+        <div class="modal-header">
+            <h2 id="departmentModalTitle">Add Department</h2>
+            <button class="icon-close-btn" data-close-modal="departmentModal" aria-label="Close">&times;</button>
+        </div>
+        <form id="departmentForm" novalidate>
+            <input type="hidden" id="deptEditOriginalCode" />
+            <div class="modal-body">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="deptCodeInput">Department Code *</label>
+                        <input type="text" id="deptCodeInput" placeholder="e.g. CSE" maxlength="8" required />
+                        <span class="field-error" id="errDeptCode"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="deptEnrolledInput">Enrolled Students *</label>
+                        <input type="number" id="deptEnrolledInput" min="0" value="120" required />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="deptNameInput">Department Name *</label>
+                    <input type="text" id="deptNameInput" placeholder="e.g. Computer Science & Engineering" required />
+                    <span class="field-error" id="errDeptName"></span>
+                </div>
+                <div class="form-group">
+                    <label for="deptHodInput">Head of Department *</label>
+                    <input type="text" id="deptHodInput" placeholder="e.g. Prof. Rajeshwari Nair" required />
+                    <span class="field-error" id="errDeptHod"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" data-close-modal="departmentModal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Department</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Add / Edit Subject Modal -->
+    <div class="modal-dialog modal-sm" id="subjectModal" role="dialog" aria-modal="true" aria-labelledby="subjectModalTitle" hidden>
+        <div class="modal-header">
+            <h2 id="subjectModalTitle">Add Subject</h2>
+            <button class="icon-close-btn" data-close-modal="subjectModal" aria-label="Close">&times;</button>
+        </div>
+        <form id="subjectForm" novalidate>
+            <input type="hidden" id="subjectEditId" />
+            <div class="modal-body">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="subCodeInput">Subject Code *</label>
+                        <input type="text" id="subCodeInput" placeholder="e.g. CS401" required />
+                        <span class="field-error" id="errSubCode"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="subCreditsInput">Credits *</label>
+                        <input type="number" id="subCreditsInput" min="1" max="6" value="4" required />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subNameInput">Subject Name *</label>
+                    <input type="text" id="subNameInput" placeholder="e.g. Compiler Design" required />
+                    <span class="field-error" id="errSubName"></span>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="subDeptInput">Assigned Department *</label>
+                        <select id="subDeptInput" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subYearInput">Academic Year *</label>
+                        <select id="subYearInput" required>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" data-close-modal="subjectModal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Subject</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-dialog modal-xs" id="deleteConfirmModal" role="alertdialog" aria-modal="true" aria-labelledby="deleteDialogTitle" hidden>
+        <div class="modal-header">
+            <h2 id="deleteDialogTitle">Confirm Deletion</h2>
+            <button class="icon-close-btn" data-close-modal="deleteConfirmModal" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="delete-warning-box">
+                <span class="warning-icon">!</span>
+                <p id="deleteDialogMessage">Are you sure you want to remove this record? This action cannot be undone.</p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" data-close-modal="deleteConfirmModal">Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete Record</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Stack -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/mockData.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
